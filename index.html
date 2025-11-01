@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apprendre le Français</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      color: #fff;
+      background-color: #ffe6ee;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* خلفية متدرجة لطيفة */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffeaf2 0%, #ffd6e0 100%);
+      z-index: -3;
+    }
+
+    /* نص M / Mariam المتكرر والمتحرك */
+    body::after {
+      content: "M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam   M / Mariam";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 300%;
+      height: 300%;
+      font-size: 4em;
+      font-weight: bold;
+      color: rgba(255, 105, 180, 0.18);
+      line-height: 1.7;
+      text-align: center;
+      transform: rotate(-30deg);
+      white-space: pre-wrap;
+      pointer-events: none;
+      z-index: -2;
+      user-select: none;
+      animation: moveText 40s linear infinite;
+    }
+
+    /* حركة الاسم في الخلفية */
+    @keyframes moveText {
+      from { transform: rotate(-30deg) translate(0, 0); }
+      to { transform: rotate(-30deg) translate(-200px, -200px); }
+    }
+
+    header {
+      background: rgba(255, 182, 193, 0.9);
+      padding: 20px;
+      font-size: 2.3em;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      animation: slideDown 1.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: calc(100vh - 140px);
+      gap: 25px;
+      animation: fadeIn 1.5s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .btn {
+      background-color: rgba(255, 128, 171, 0.9);
+      color: #fff;
+      padding: 18px 35px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 1.6em;
+      font-weight: bold;
+      width: 260px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(3px);
+    }
+
+    .btn:hover {
+      background-color: #ff4081;
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(255, 64, 129, 0.5);
+    }
+
+    footer {
+      background: rgba(255, 182, 193, 0.9);
+      padding: 12px;
+      font-size: 1em;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      border-top-left-radius: 25px;
+      border-top-right-radius: 25px;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 600px) {
+      .btn {
+        font-size: 1.2em;
+        width: 200px;
+      }
+      header {
+        font-size: 1.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Bienvenue ! 🌟</header>
+
+  <div class="container">
+    <a href="letters.html" class="btn">🔤 Les Lettres</a>
+    <a href="colors.html" class="btn">🎨 Les Couleurs</a>
+    <a href="numbers.html" class="btn">🔢 Les Chiffres</a>
+  </div>
+
+  <footer>© 2025 - Site éducatif | Made with ❤️ by Eng/Mostafa_Ali</footer>
+</body>
+</html>

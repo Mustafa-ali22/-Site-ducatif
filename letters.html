@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Alphabet for Kids</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', sans-serif;
+      background-color: #fef9e7;
+      color: #333;
+    }
+    header {
+      background-color: #ac414a31;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      color: #ac414a;
+      margin-top: 10px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    .back {
+      background:#f15d6a;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1em;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .term { margin: 40px 20px; }
+    .term h2 { text-align: center; color: #ac414a; font-size: 1.5em; }
+    .letters {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column; /* 👈 يخلي المحتوى كله عمودي */
+  align-items: center;    /* 👈 يخلي الزرار في النص */
+}
+
+    .card:hover { transform: scale(1.05); }
+    .card img {
+      width: 100%;
+      max-width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.5em; color: #ff9800; margin: 5px 0; }
+    .card p { font-size: 1.2em; color: #555; margin: 5px 0; }
+    .card button {
+      background-color:  #f15d6a;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .card button:hover { background-color: #f15d6a; }
+    footer {
+      text-align: center;
+      background-color: #ac414a31;
+      padding: 15px;
+      font-size: 1.2em;
+      color: #333;
+      border-top: 2px solid #f48fb1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+
+    <h1>Les lettres françaises ✨</h1>
+   
+  </header>
+
+  <section class="term">
+    <h2>1er Trimestre : A → P</h2>
+    <div class="letters" id="term1"></div>
+  </section>
+
+  <section class="term">
+    <h2>2ème Trimestre : Q → Z</h2>
+    <div class="letters" id="term2"></div>
+  </section>
+
+  <footer> <a href="index.html" class="back">⬅️ Retour</a>
+    <p>© 2025 - Site éducatif pour enfants | Made with ❤️ by Eng/Mostafa_ali</p>
+  </footer>
+
+  <script>
+    const letters = [
+      { img: "image/photo_2_2025-10-31_19-18-37.jpg", audio: "rec/a.ogg" },
+      { img: "image/photo_3_2025-10-31_19-18-37.jpg", audio: "rec/b.ogg" },
+      { img: "image/photo_4_2025-10-31_19-18-37.jpg", audio: "rec/c.ogg" },
+      { img: "image/photo_5_2025-10-31_19-18-37.jpg", audio: "rec/d.ogg" },
+      { img: "image/photo_6_2025-10-31_19-18-37.jpg", audio: "rec/e.ogg" },
+      { img: "image/photo_7_2025-10-31_19-18-37.jpg", audio: "rec/f.ogg" },
+      { img: "image/photo_8_2025-10-31_19-18-37.jpg", audio: "rec/g.ogg" },
+      { img: "image/photo_9_2025-10-31_19-18-37.jpg", audio: "rec/h.ogg" },
+      { img: "image/photo_10_2025-10-31_19-18-37.jpg", audio: "rec/i.ogg" },
+      { img: "image/photo_11_2025-10-31_19-18-37.jpg", audio: "rec/j.ogg" },
+      { img: "image/photo_12_2025-10-31_19-18-37.jpg", audio: "rec/k.ogg" },
+      { img: "image/photo_13_2025-10-31_19-18-37.jpg", audio: "rec/l.ogg" },
+      { img: "image/photo_14_2025-10-31_19-18-37.jpg", audio: "rec/m.ogg" },
+      { img: "image/photo_15_2025-10-31_19-18-37.jpg", audio: "rec/n.ogg" },
+      { img: "image/photo_16_2025-10-31_19-18-37.jpg", audio: "rec/o.ogg" },
+      { img: "image/photo_17_2025-10-31_19-18-37.jpg", audio: "rec/p.ogg" },
+      { img: "image/photo_18_2025-10-31_19-18-37.jpg", audio: "rec/q.ogg" },
+      { img: "image/photo_19_2025-10-31_19-18-37.jpg", audio: "rec/r.ogg" },
+      { img: "image/photo_20_2025-10-31_19-18-37.jpg", audio: "rec/s.ogg" },
+      { img: "image/photo_21_2025-10-31_19-18-37.jpg", audio: "rec/t.ogg" },
+      { img: "image/photo_22_2025-10-31_19-18-37.jpg", audio: "rec/u.ogg" },
+      { img: "image/photo_23_2025-10-31_19-18-37.jpg", audio: "rec/v.ogg" },
+      { img: "image/photo_24_2025-10-31_19-18-37.jpg", audio: "rec/w.ogg" },
+      { img: "image/photo_25_2025-10-31_19-18-37.jpg", audio: "rec/x.ogg" },
+      { img: "image/photo_26_2025-10-31_19-18-37.jpg", audio: "rec/y.ogg" },
+      { img: "image/photo_27_2025-10-31_19-18-37.jpg", audio: "rec/z.ogg" },
+    ];
+
+    const term1 = document.getElementById("term1");
+    const term2 = document.getElementById("term2");
+    let currentAudio = null;
+
+    letters.forEach((l, i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+       
+        <img src="${l.img}" alt="${l.word}" onclick="zoomImage('${l.img}')">
+       
+        <button onclick="playSound('${l.audio}')">🔊 Écouter</button>
+      `;
+      (i < 16 ? term1 : term2).appendChild(card);
+    });
+
+    function playSound(src) {
+      if (currentAudio) currentAudio.pause();
+      currentAudio = new Audio(src);
+      currentAudio.play();
+    }
+
+    function zoomImage(src) {
+      const overlay = document.createElement("div");
+      overlay.style.position = "fixed";
+      overlay.style.top = 0;
+      overlay.style.left = 0;
+      overlay.style.width = "100%";
+      overlay.style.height = "100%";
+      overlay.style.background = "rgba(0,0,0,0.8)";
+      overlay.style.display = "flex";
+      overlay.style.alignItems = "center";
+      overlay.style.justifyContent = "center";
+      overlay.style.zIndex = "999";
+      overlay.innerHTML = `<img src="${src}" style="max-width:90%; max-height:90%; border-radius:20px; box-shadow:0 0 20px #fff;">`;
+      document.body.appendChild(overlay);
+      overlay.onclick = () => overlay.remove();
+    }
+  </script>
+</body>
+</html>
